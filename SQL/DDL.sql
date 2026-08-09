@@ -114,5 +114,18 @@ CONSTRAINT fk_investimento_cliente FOREIGN KEY (idCliente) REFERENCES Cliente(id
 );
 
 
+CREATE TABLE hist_soma_invest(
+idSomaInvestimento INT AUTO_INCREMENT,
+idInvestimento INT NOT NULL,
+idConta INT NOT NULL,
+valor DECIMAL(12,2) NOT NULL,
+dia_realizado DATE NOT NULL,
+
+CONSTRAINT pk_hist_soma_invest PRIMARY KEY (idSomaInvestimento),
+CONSTRAINT fk_hist_soma_invest FOREIGN KEY (idInvestimento) REFERENCES Investimento(idInvestimento)
+);
+
 
 ALTER TABLE Cliente CHANGE nome nome_cliente VARCHAR(50) NOT NULL;
+ALTER TABLE Chave_pix CHANGE valor valor VARCHAR(45) NOT NULL UNIQUE;
+ALTER TABLE Investimento ADD COLUMN status_invest TINYINT DEFAULT 1 NOT NULL;
