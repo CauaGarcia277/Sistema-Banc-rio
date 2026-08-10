@@ -32,13 +32,13 @@ BEFORE INSERT ON hist_soma_invest
 FOR EACH ROW
 BEGIN
 
-	DECLARE dia_inicial DATE;
+    DECLARE dia_investimento DATE;
     
-    SELECT data_inicio INTO dia_inicial
-    FROM Investimento
-    WHERE data_inicio = NEW.dia_realizado;
-    
-    IF dia_inicial != NEW.dia_realizado THEN
+    SELECT data_inicio INTO dia_investimento
+    FROM investimento
+    WHERE idInvestimento = NEW.idInvestimento;
+      
+    IF NEW.dia_realizado <> dia_investimento THEN
 		SIGNAL SQLSTATE '45000'
         SET MESSAGE_TEXT =  'O dia atual não é referente ao dia de início.';
 	END IF;
@@ -48,7 +48,7 @@ DELIMITER ;
 
 ##Teste
 INSERT INTO hist_soma_invest (idInvestimento, idConta, valor, dia_realizado)
-VALUES (1, 1,  400, '2025-01-10');
+VALUES (1, 1,  400, '2025-01-11');
 
 ##
 SELECT idinvestimento, valor FROM investimento
